@@ -1,16 +1,20 @@
 package org.example.GenericFunctions;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 public class GenericMethod {
-      protected WebDriver driver;
+    protected WebDriver driver;
     protected Actions act;
+    JavascriptExecutor js;
+
 
     public GenericMethod(WebDriver driver){
         this.driver = driver;
         act = new Actions(driver);   //initialize actions with driver
+        js = (JavascriptExecutor) driver;
     }
 
     public boolean mouseHover(WebElement element){
@@ -29,5 +33,10 @@ public class GenericMethod {
         driver.get(url);
         driver.manage().window().maximize();
         return  url;
+    }
+
+    public void scrollIntoView(WebElement element) {
+       // log.info("scroll till web element");
+        js.executeScript("arguments[0].scrollIntoView()", element);
     }
 }
